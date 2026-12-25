@@ -1,31 +1,37 @@
-<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Mikel OS 98</title>
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Mikel OS 2.0</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#92cafa;color:#17234b;font:15px 'Microsoft YaHei',sans-serif;overflow:hidden}button,a{cursor:pointer;color:inherit;font:inherit;text-decoration:none}button,footer,article,#menu,.box{background:#e8e7df;border:2px solid;border-color:white #343552 #343552 white;box-shadow:inset -2px -2px #a2a1aa;padding:5px 10px}button:active,.down{border-color:#343552 white white #343552}canvas{position:absolute;width:100%;height:100%;image-rendering:pixelated}nav{position:absolute;top:4%;left:2%;display:grid;gap:16px}nav button{background:none;border:1px solid transparent;box-shadow:none;color:white;text-shadow:1px 1px 2px #17234b,1px 1px #17234b;font:bold 15px Consolas;width:100px}nav button:hover{background:#324ca55e;border:1px dotted white}svg{display:block;width:52px;margin:auto auto 5px;filter:drop-shadow(2px 3px #233c7440)}
 article{position:absolute;left:50%;top:39%;transform:translate(-50%,-50%);width:min(548px,70vw);padding:4px;box-shadow:5px 6px #20346059,inset -2px -2px #969699}header{background:linear-gradient(90deg,#152d91,#397ae2);color:white;padding:4px 6px;font:bold 16px Consolas;display:flex;align-items:center;gap:4px;touch-action:none;cursor:move}header b{flex:1}header button{padding:0;width:24px;height:23px;color:#15234a}main{padding:20px;max-height:min(60dvh,calc(100dvh - 225px));overflow:auto}h1{font:bold clamp(32px,5vw,66px)/1 Consolas;margin:0;letter-spacing:-4px}em{font:italic bold .64em Georgia;color:#255ad0}small{font:bold 13px Consolas;letter-spacing:2px;color:#255ad0}p{line-height:1.7}section{background:#fffef5;border:2px inset #eee;padding:22px;background-image:radial-gradient(#dadce6 .8px,transparent .8px);background-size:8px 8px}aside{display:flex;gap:10px;margin-top:17px;justify-content:flex-end}aside button:first-child{outline:1px solid #111}footer{position:absolute;bottom:0;width:100%;display:flex;gap:8px;padding:4px;height:48px}time{margin-left:auto;border:2px inset white;padding:6px;font:16px Consolas}#menu{position:absolute;bottom:48px;left:4px;padding:5px}#menu button,main a{display:block;width:100%;text-align:left;border:none;box-shadow:none;padding:10px}#menu button:hover,main a:hover{background:#153a9d;color:white}#pet{position:absolute;bottom:53px;width:108px;height:117px;background: url(mira.webp) 0 -117px/864px 1287px;border:none;box-shadow:none;left:calc(80% - 54px);image-rendering:pixelated}#pet span{position:absolute;bottom:100%;right:8px;white-space:nowrap;background:#ffffdc;border:1px solid;padding:5px;font:14px Consolas}#boot{position:absolute;inset:0;background:#101731;color:white;display:grid;place-content:center;text-align:center;animation:fade .3s 1.2s forwards;pointer-events:none}@keyframes fade{to{opacity:0;visibility:hidden}}progress{width:100%;accent-color:#194dc6}#boot progress{animation:load 1.2s linear;transform-origin:left}@keyframes load{from{transform:scaleX(0)}}@media(max-width:700px){nav{display:flex;left:0;width:100%;gap:0;top:1%}nav button{width:20%;font-size:11px;padding:3px}svg{width:39px}article{width:94%;top:46%}main{padding:10px;max-height:48dvh}section{padding:14px}h1{letter-spacing:-2px}footer{gap:2px}footer button{font-size:13px;padding:4px}time{font-size:13px}#pet{transform:scale(.77);transform-origin:bottom}}
-</style>
-<canvas width=480 height=288></canvas><nav></nav><button id=pet aria-label=Mira><span>Mira ♡</span></button>
-<article><header><b></b><button onclick="win.hidden=true">−</button><button onclick="openApp(0);win.hidden=true">×</button></header><main></main></article>
-<div id=menu hidden></div><footer><button onclick="menu.hidden=!menu.hidden"><strong>🪟 Start</strong></button><button id=task onclick="win.hidden=!win.hidden"></button><time></time></footer>
-<div id=boot><h1>Mikel OS <em>98</em></h1><p>Starting Mira.exe ...</p><progress value=1 max=1></progress></div>
+</style><link rel="stylesheet" href="city.css"><script src="calendar.js"></script>
+<canvas width=480 height=288 aria-label="像素城市"></canvas><div id="skyline"></div><nav></nav><button id=pet aria-label=Mira><span>Mira ♡</span></button>
+<div id="butterfly" hidden>🦋</div><article><header><b></b><button onclick="closeApp()">−</button><button onclick="closeApp()">×</button></header><main></main></article>
+<div id=menu hidden></div><footer><button onclick="menu.hidden=!menu.hidden"><strong>🪟 Start</strong></button><button id=task onclick="win.hidden?showApp():closeApp()"></button><button onclick="openApp(8)">☼ 天气</button><time></time></footer>
+<div id=boot><h1>Mikel OS <em>2.0</em></h1><p>Starting Mira.exe ...</p><progress value=1 max=1></progress></div>
 <script>
 const $=s=>document.querySelector(s),win=$('article'),main=$('main'),base='https://github.com/mike1mi11er/',names=['My PC','Projects','Monitor','Recycle','???'],titles=['Welcome.exe','Projects','Task Manager','Recycle Bin','Secret.lnk']
 let c=$('canvas').getContext('2d'),seed=31,r=()=>((seed=seed*16807%2147483647)/2147483647),rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x|0,y|0,w,h)}
-for(let y=0;y<288;y++)rect(0,y,480,1,'hsl(211 92% '+(65+Math.floor(y/16)*2.4)+'%)')
-for(let [x,y] of [[-12,63],[94,36],[312,72],[396,28],[215,95],[40,129],[407,144]]){
-for(let j=0;j<2;j++)for(let i=0;i<42;i++){let h=3+Math.round(10*Math.exp(-((i-14)**2)/45)+6*Math.exp(-((i-26)**2)/18));rect(x+i*3,y-h*2-j*4,3,h*2,j?'#fffef6':'#cfdefb')}}
-for(let k=0;k<3;k++)for(let x=0;x<480;x+=2){let y=168+k*29+17*Math.sin(x/66+k*3)+7*Math.cos(x/36);rect(x,y,2,130,['#609caa','#65b779','#91d463'][k]);rect(x,y,2,3,['#81c4b4','#95da76','#c2ed78'][k])}
-for(let i=0;i<750;i++){let x=r()*480,y=237+30*r();rect(x,y,2,1,'#65b755');if(i%10==0){rect(x,y-3,1,4,'#429759');rect(x-1,y-4,3,2,i%3?'white':'#ffb4ba');rect(x,y-4,1,1,'orange')}}
 let icons=[
 '<path fill="#eee" d="M2 1h15v13H2zM1 15h17v3H1z"/><path fill="#49c6d8" d="M4 3h11v9H4z"/><path d="M6 6h1m5 0h1M8 9h3M13 16h3"/>',
 '<path fill="#ffc64e" d="M1 4h7l2 2h8v11H1z"/><path fill="#ffe78a" d="M1 8h18l-2 9H1z"/>',
 '<path fill="#eee" d="M1 2h18v16H1z"/><path fill="#17234b" d="M3 5h14v11H3z"/><path stroke="#64ff87" fill="none" d="M3 12h3l2-5 3 7 2-4h4"/>',
 '<path fill="#ecffff" d="M3 5h14l-2 13H5zM2 3h16v2H2z"/><path stroke="#249a79" fill="none" d="M7 12l3-4 3 6H7l1-2"/>',
 '<path fill="#ffdf60" d="M10 1l3 6 6 1-5 4 1 7-5-3-5 3 1-7-5-4 6-1z"/><path d="M8 9v3m4-3v3"/>']
+names.push('Garden','Arcade','Terminal','Weather','Lights')
+titles.push('Pocket Garden','Star Catcher','Terminal','Weather Studio','Contribution City')
+icons.push(
+'<path fill="#79de89" d="M10 16V9l-6-1 2 4h8l3-5-7 2"/><path fill="#ff8fb8" d="M7 2h6v2h3v4h-4v2H8V8H4V4h3z"/><path fill="#ffbf66" d="M5 14h10l-2 5H7z"/>',
+'<path fill="#d3bbff" d="M3 5h14l2 11-4 1-3-4H8l-3 4-4-1z"/><path d="M4 9h5M6 7v5m6-3h2m1 2h2" stroke-width="2"/>',
+'<path fill="#192444" d="M1 3h18v14H1z"/><path fill="none" stroke="#75ffc7" d="m4 7 3 3-3 3m5 0h5"/>',
+'<circle cx="12" cy="7" r="5" fill="#ffdd65"/><path fill="#fff" d="M2 16v-5h3V8h6v3h5v5z"/>',
+'<path fill="#786abc" d="M2 18V7h6V2h6v8h4v8z"/><path stroke="#ffdc77" stroke-width="2" d="M4 10h2m4-5h2m-2 4h2m-2 4h2m3 1h2"/>')
 names.forEach((n,i)=>{$('nav').innerHTML+='<button onclick="openApp('+i+')"><svg viewBox="0 0 20 20" stroke="#1b2453" shape-rendering="crispEdges">'+icons[i]+'</svg>'+n+'</button>';menu.innerHTML+='<button onclick="openApp('+i+')">'+titles[i]+'</button>'})
 const repos=['curly-ear-rabbit','finger-bloom-blender','tianjin-autumn-miniature','paris-miniature','micro-nano-bubble','reciteHub','mira-desktop-pet'],labels=['卷耳兔 · 3D','指尖开花 · Blender','天津的秋天','巴黎微缩街景','微纳米气泡实验','reciteHub · 词卡','Mira · 桌宠']
 function link(i){return '<a target="_blank" rel="noopener" href="'+base+repos[i]+'">📁 '+labels[i]+' ↗</a>'}
-function openApp(i){menu.hidden=win.hidden=false;menu.hidden=true;win.style.left=win.style.top='';task.textContent=$('header b').textContent=titles[i];main.innerHTML=[
-'<section><small>★ PERSONAL COMPUTER</small><h1>Mikel OS <em>98</em></h1><p>你好，我是 Mikel。<br>我把天津的秋天装进浏览器，让花从指尖长出来。<br>关掉 Blender，我还在研究水里的小气泡。</p><small>● MIRA.EXE &nbsp; RUNNING</small></section><aside><button onclick="openApp(1)">打开作品集 →</button><button onclick="main.innerHTML=link(Math.floor(Math.random()*7))">手气不错</button></aside>',
+let active=0,closing
+function closeApp(){win.classList.add('closing');clearTimeout(closing);closing=setTimeout(()=>{win.hidden=true;win.classList.remove('closing')},180)}
+function showApp(){clearTimeout(closing);win.classList.remove('closing');win.hidden=false;win.animate([{opacity:0,scale:'.91'},{opacity:1,scale:'1'}],{duration:220})}
+function openApp(i){active=i;showApp();menu.hidden=true;win.style.left=win.style.top='';main.scrollTop=0;if(i>=5)return extra(i);task.textContent=$('header b').textContent=titles[i];main.innerHTML=[
+'<section><small>✦　MIKEL CITY　 /　 DESKTOP 02</small><h1>Mikel OS <em>2.0</em></h1><p>你好，我是 Mikel。<br>我把天津的秋天装进浏览器，让花从指尖长出来。</p><small>●　MIRA ONLINE　 /　 拖我到窗台上</small></section><aside><button onclick="openApp(1)">作品集 ↗</button><button onclick="openApp(5)">种朵花</button><button onclick="openApp(6)">玩一局 ★</button></aside>',
 repos.map((_,j)=>link(j)).join(''),
 '<b>GitHub / Public repositories</b><p id=data>读取中…</p>',
 '<section>🗑️　final_最终版_真的不改了.blend<p>大小　∞ GB</p><button onclick="this.parentNode.textContent=\'已还原为 final_再改一点点.blend\'">还原</button></section>',
@@ -33,26 +39,8 @@ repos.map((_,j)=>link(j)).join(''),
 if(i===2){let d=$('#data');fetch('https://api.github.com/users/mike1mi11er/repos?per_page=100').then(x=>x.json()).then(a=>{if(!Array.isArray(a))throw Error();let m={};for(let o of a)m[o.language||'Other']=(m[o.language||'Other']||0)+1;d.innerHTML=a.length+' 个公开仓库 · 按主要语言统计<br>'+Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+'　'+v+'<progress max="'+a.length+'" value="'+v+'"></progress>').join('')}).catch(()=>d.innerHTML='暂时无法读取。<a href="https://github.com/mike1mi11er?tab=repositories">查看 GitHub ↗</a>')}}
 openApp(0)
 let h=$('header');h.onpointerdown=e=>{if(e.target.tagName==='BUTTON')return;let x=e.clientX-win.offsetLeft,y=e.clientY-win.offsetTop;h.setPointerCapture(e.pointerId);h.onpointermove=e=>{win.style.left=Math.max(win.offsetWidth/2,Math.min(innerWidth-win.offsetWidth/2,e.clientX-x))+'px';win.style.top=Math.max(win.offsetHeight/2,Math.min(innerHeight-50-win.offsetHeight/2,e.clientY-y))+'px'}};h.onlostpointercapture=()=>h.onpointermove=null
-let n=0,pausedUntil=0;pet.onclick=()=>{pausedUntil=performance.now()+1900;$('#pet span').textContent=['Hi! ♡','摸摸头','试试 ???','( •̀ᴗ•́ )و'][n++%4]}
-function drawMira(ms,waving=false){
- const t=ms%12000, left=t<5000, right=t>=6000&&t<11000
- const u=left?1-t/5000:right?(t-6000)/5000:t<6000?0:1
- const row=waving?4:left?2:right?1:0
- const frame=Math.floor((waving?performance.now():t%6000)/125)%(waving?4:8)
- pet.style.left='calc('+(24+56*u)+'% - 54px)'
- pet.style.backgroundPosition=(-108*frame)+'px '+(-117*row)+'px'
-}
-let elapsed=0,last=performance.now()
-function tick(now){
- const waving=now<pausedUntil
- if(!waving)elapsed+=Math.min(64,now-last)
- last=now
- drawMira(elapsed,waving)
- requestAnimationFrame(tick)
-}
-requestAnimationFrame(tick)
 function updateClock(){$('time').textContent=new Date().toTimeString().slice(0,5)}
 updateClock();setInterval(updateClock,10000)
-</script></html>
+</script><script src="city.js"></script><script src="apps.js"></script></html>
 
 
