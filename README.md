@@ -1,6 +1,8 @@
 <picture><source media="(max-width: 640px)" srcset="profile/spectrum-mobile.svg"><img src="profile/spectrum.svg" alt="Mikel · 刘昱珂 · Yuke Liu — AI agents &amp; machine learning, Tianjin University of Commerce" width="100%"></picture>
 
-<p align="center"><a href="https://mikel-mimi.pages.dev/"><img src="profile/bar-home.svg" alt="⌂ Home Website" height="23"></a> <a href="mailto:mikelmiller113@gmail.com"><img src="profile/bar-mail.svg" alt="✉ Email Mikel" height="23"></a> <a href="cv/resume_en.pdf"><img src="profile/bar-en.svg" alt="CV English" height="23"></a> <a href="cv/resume_zh.pdf"><img src="profile/bar-zh.svg" alt="CV 中文" height="23"></a> <a href="https://mike1mi11er.github.io/mike1mi11er/?v=2"><img src="profile/bar-os.svg" alt="Mikel OS 2.0 ↘" height="23"></a></p>
+<p align="left"><a href="https://mikel-mimi.pages.dev/"><picture><source media="(max-width: 640px)" srcset="profile/link-web-sm.svg"><img src="profile/link-web.svg" alt="Website" height="30"></picture></a> <a href="mailto:mikelmiller113@gmail.com"><picture><source media="(max-width: 640px)" srcset="profile/link-email-sm.svg"><img src="profile/link-email.svg" alt="Email" height="30"></picture></a> <a href="cv/resume_en.pdf"><picture><source media="(max-width: 640px)" srcset="profile/link-en-sm.svg"><img src="profile/link-en.svg" alt="CV · EN" height="30"></picture></a> <a href="cv/resume_zh.pdf"><picture><source media="(max-width: 640px)" srcset="profile/link-zh-sm.svg"><img src="profile/link-zh.svg" alt="CV · 中文" height="30"></picture></a> <a href="#mikel-os-20"><picture><source media="(max-width: 640px)" srcset="profile/link-os-sm.svg"><img src="profile/link-os.svg" alt="Mikel OS" height="30"></picture></a></p>
+
+<img src="profile/rule.svg" width="100%" height="1" alt="">
 
 <h2>About me</h2>
 <ul><li>🎓 Undergraduate in <strong>Carbon Neutral Science and Engineering</strong> at <strong>Tianjin University of Commerce</strong> (2026–2030, expected).</li>
