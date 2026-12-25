@@ -11,6 +11,6 @@
 <li>🔬 In the lab, I model Venturi tubes in <strong>Siemens NX</strong> and use <strong>NTA</strong> to measure <a href="https://github.com/mike1mi11er/micro-nano-bubble">micro- and nanobubbles</a>.</li>
 <li>🎨 I also make <a href="https://github.com/mike1mi11er/tianjin-autumn-miniature">miniature cities</a> in Three.js and <a href="https://github.com/mike1mi11er/finger-bloom-blender">interactive flowers</a> in Blender.</li></ul>
 
-<a name="mikel-os-20"></a><a href="https://mike1mi11er.github.io/mike1mi11er/?v=2"><picture><source type="image/webp" srcset="profile/mikel-city.webp"><img src="profile/mikel-city.png" width="100%" alt="Mikel OS 2.0 — pixel city and interactive desktop"></picture></a>
+<a name="mikel-os-20"></a><a href="https://mike1mi11er.github.io/mike1mi11er/?v=2"><picture><source type="image/webp" srcset="profile/city-hd.webp"><img src="profile/city-hd.png" width="100%" alt="Mikel OS 2.0 — pixel city and interactive desktop"></picture></a>
 
 <p align="center">Type <code>bloom</code> in Terminal to make it rain cherry blossoms.</p>
